@@ -75,6 +75,21 @@ const ENTRIES = [
     services: 'Business registration, free online, certificate with a tax number',
     languages: 'Kinyarwanda, English, French', is_free: true },
 ];
+// ALU's own offices, from the ALU Support site (Student Life menu). A matter that belongs inside the
+// university goes to these first. They are drafts like every other entry.
+ENTRIES.push(
+  { name: 'ALU Immigration Support', category: 'organisation', type: 'other', location: 'ALU Rwanda campus',
+    contact: 'ALU Support site, Student Life, Immigration Support',
+    services: 'Forms that support the immigration process and requests for permit-related support for ALU students',
+    languages: 'English', is_free: true },
+  { name: 'ALU Disciplinary Committee (Report Breach of Conduct)', category: 'organisation', type: 'other',
+    location: 'ALU Rwanda campus', contact: 'ALU Support site, Student Life, Report Breach of Conduct',
+    services: 'Complaints of a breach of the Student Code of Conduct, including formal complaints of sexual misconduct',
+    languages: 'English', is_free: true },
+  { name: 'ALU Residential Life', category: 'organisation', type: 'other', location: 'ALU Rwanda campus',
+    contact: 'ALU Support site, Student Life, Residential Life Support',
+    services: 'Concerns, comments and questions about living in the ALU residences',
+    languages: 'English', is_free: true });
 // The car route needs RRA and the vehicle inspection site, so both are listed. The inspection
 // site's languages and fee are not known, so they are left empty. Its name is not changed: an
 // existing row with the old name would be duplicated. The route below looks the entry up by this name.
@@ -167,7 +182,7 @@ const ROUTES = [
     keywords: 'visa permit residence immigration student foreigner international expire expired renew',
     legal_basis: 'Directorate General of Immigration and Emigration.',
     exclusions: null,
-    steps: ['Apply on IremboGov', 'Renew within five days of expiry or pay a penalty', 'Processing takes about seven days'],
+    steps: ['If you are an ALU student, start with ALU Immigration Support on the ALU Support site (Student Life)', 'Apply on IremboGov', 'Renew within five days of expiry or pay a penalty', 'Processing takes about seven days'],
     deadline_days: 15, deadline_runs_from: 'the day you arrived in Rwanda', deadline_note: null },
   { matter_type: 'register_business', area: 'business', forum: 'Office of the Registrar General (RDB)',
     title: 'I want to register a business',
@@ -189,6 +204,21 @@ const ROUTES = [
     legal_basis: 'The Legal Aid Forum is a network of thirty-eight organisations.',
     exclusions: null,
     steps: ['Call 1022'],
+    deadline_days: null, deadline_runs_from: null, deadline_note: null },
+  // Matters that belong inside ALU first.
+  { matter_type: 'alu_conduct', area: 'harassment', forum: 'ALU Disciplinary Committee (Report Breach of Conduct)',
+    title: 'A student or staff member at ALU harassed me or broke the Student Code of Conduct',
+    keywords: 'alu lecturer classmate student staff faculty campus misconduct conduct code university',
+    legal_basis: 'ALU Student Code of Conduct, published on the ALU Support site.',
+    exclusions: 'If you were assaulted or are in danger, call 112 or go to the Isange One Stop Centre first. For harassment by someone outside ALU, use the routes for gender-based violence or reporting a crime.',
+    steps: ['Fill in the Report Breach of Conduct form on the ALU Support site (Student Life)', 'Keep any messages or other evidence'],
+    deadline_days: null, deadline_runs_from: null, deadline_note: null },
+  { matter_type: 'alu_residence', area: 'tenancy', forum: 'ALU Residential Life',
+    title: 'I have a problem in an ALU residence',
+    keywords: 'alu residence hostel dorm dormitory campus housing room key roommate',
+    legal_basis: 'ALU Residential Life, published on the ALU Support site.',
+    exclusions: 'For a private landlord outside ALU, use the route for money owed or a kept deposit.',
+    steps: ['Fill in the Residential Life Support form on the ALU Support site (Student Life)'],
     deadline_days: null, deadline_runs_from: null, deadline_note: null },
   // Cars and driving. No law or deadline is stated for this route.
   { matter_type: 'vehicle_inspection', area: 'vehicles', status: 'draft',
