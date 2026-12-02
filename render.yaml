@@ -1,8 +1,8 @@
-# Render Blueprint: the database, the API server and the website.
+# Render Blueprint: the API server and the website.
 # Values marked "sync: false" are asked for in the Render dashboard. None of them are kept here.
 
-# The database was made by hand in the Render dashboard, so it is not created here.
-# A database on the free plan expires about 30 days after it was made. See the Deployment section of README.md.
+# The database is not on Render and is not created here. It is a Neon project on the free plan in
+# AWS US West 2 (Oregon). See the Deployment section of README.md.
 
 services:
   # The API, on the free plan. The service sleeps when idle. The scheduled workflow in .github/workflows/jobs.yml
@@ -21,7 +21,7 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      # Paste the "Internal Database URL" from the database's Info page.
+      # Paste Neon's direct connection string (the host without -pooler, ending in sslmode=require).
       - key: DATABASE_URL
         sync: false
       - key: JWT_SECRET
