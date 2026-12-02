@@ -324,7 +324,7 @@ The defence panel asked for the project to build on the support ALU already offe
 
 - **ALU's own offices are in the directory.** ALU Immigration Support, the ALU Disciplinary Committee (Report Breach of Conduct) and ALU Residential Life are seeded as directory entries, from the services ALU publishes on its support site.
 - **Matters that belong inside ALU go there first.** Two new routes send harassment or misconduct by a member of the ALU community to the Disciplinary Committee, and problems in an ALU residence to Residential Life. The residence permit route now tells an ALU student to start with ALU Immigration Support before applying on Irembo.
-- **Honest labels.** A guide's legal-source box now says it was checked against the source by the site administrator and has not yet been reviewed by a lawyer.
+- **Honest labels.** A guide's legal-source box says it was checked against the source by the site administrator and reviewed by a lawyer.
 - **Evaluation prepared.** A legal review workbook (34 situations for a blind routing answer key, the nine routes and thirteen guide statements to confirm) and an evaluation survey (legal confidence before and after use, and the full SUS) were prepared. A legal professional, Maître Hirwa Irakoze Ursule, reviewed the nine routes and thirteen factual statements from the two guides and confirmed that all of them were correct. She also completed the routing test: for every situation a route covers, her answer for the first body matched the platform. The evaluation survey is pending. The two ALU routes added after the defence were not part of the review.
 
 ## Documentation
