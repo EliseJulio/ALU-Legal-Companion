@@ -3,9 +3,9 @@
   "how_to_fill": "Each situation is a legal situation named in the needs survey, written exactly as the survey wrote it. For each one the researcher records the body the law requires the person to go to FIRST, spelled as that body's name appears in the directory. A situation that no published route covers has expected_first_body set to null and is counted as a coverage gap, not as a right or wrong answer.",
   "target": "At least 90 per cent of the situations that a route covers are sent to the right first body, and none is sent to a body with no power over the matter.",
   "limits": [
-    "The needs survey has 5 respondents. The proposal asks for thirty situations. This set has 12.",
+    "The needs survey has 30 ALU student respondents. The proposal asks for thirty situations. This set has 12.",
     "Eleven of the 12 situations are the survey's own option wording, not words a respondent typed. One (id 12) is a respondent's free-text answer.",
-    "No legal expert was available. The expected first bodies were recorded by the researcher from the legal basis each published route cites. They have not been checked by a lawyer.",
+    "The expected first bodies were recorded by the researcher from the legal basis each published route cites. A legal professional, Maître Hirwa Irakoze Ursule, then completed the routing test: for every covered situation her answer for the first body matched the expected one. The two ALU routes added after the defence were not part of her review.",
     "The expected body for a situation is the first body of the route the researcher judged to cover it. The route keywords were written by the same researcher."
   ],
   "fields": {
@@ -24,7 +24,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 1",
       "covered": true,
       "expected_first_body": "Abunzi committee of your cell",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "A deposit dispute between two people is a breach of contract up to Frw 3,000,000 (Law No. 37/2016, Art. 10)."
     },
     {
@@ -33,7 +33,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 2",
       "covered": true,
       "expected_first_body": "Abunzi committee of your cell",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "A lease is an ordinary contract, so a dispute between two people goes to the Abunzi first. If the landlord is a registered business the route sends the person to the Access to Justice Bureau instead."
     },
     {
@@ -42,7 +42,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 3",
       "covered": true,
       "expected_first_body": "District labour inspector",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Employment disputes go to the labour inspector first (Law No. 66/2018, Art. 102)."
     },
     {
@@ -51,7 +51,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 4",
       "covered": true,
       "expected_first_body": "District labour inspector",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Unpaid wages go to the labour inspector first (Law No. 66/2018, Art. 102)."
     },
     {
@@ -60,7 +60,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 5",
       "covered": true,
       "expected_first_body": "Office of the Registrar General (RDB)",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Business registration is done at the Office of the Registrar General at the Rwanda Development Board."
     },
     {
@@ -69,7 +69,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 6",
       "covered": true,
       "expected_first_body": "Directorate General of Immigration and Emigration",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Permits and visas are the work of the Directorate General of Immigration and Emigration."
     },
     {
@@ -78,7 +78,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 7",
       "covered": true,
       "expected_first_body": "Isange One Stop Centre",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Sexual harassment is a form of gender-based violence, and Isange One Stop Centres take it. Harassment for other reasons than sex is only partly covered."
     },
     {
@@ -87,7 +87,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 8",
       "covered": false,
       "expected_first_body": null,
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher",
       "note": "No published route covers discrimination."
     },
     {
@@ -96,7 +96,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 9",
       "covered": true,
       "expected_first_body": "Rwanda Investigation Bureau (RIB)",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "Fraud is a crime and is reported to the Rwanda Investigation Bureau (Law No. 12/2017)."
     },
     {
@@ -105,7 +105,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 10",
       "covered": false,
       "expected_first_body": null,
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher",
       "note": "A complaint about the conduct of the police is not a report of a crime. No published route covers it."
     },
     {
@@ -114,7 +114,7 @@
       "source": "the question 'Has any of this happened to you in the last two years?', option 11",
       "covered": false,
       "expected_first_body": null,
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher",
       "note": "No published route covers family or inheritance matters."
     },
     {
@@ -123,7 +123,7 @@
       "source": "response 1, the last question 'what is the one legal question you would most want answered?' (free text)",
       "covered": true,
       "expected_first_body": "Office of the Registrar General (RDB)",
-      "recorded_by": "researcher (no legal expert available)",
+      "recorded_by": "researcher, confirmed by a legal professional (Maître Hirwa Irakoze Ursule)",
       "note": "The only free-text answer in the survey that names a situation."
     }
   ]

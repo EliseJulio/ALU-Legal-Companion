@@ -2,18 +2,18 @@
 
 The repository holds the key tests. Further tests are kept outside the repository and are not listed here.
 
-This page lists every automated test in the repository. For each test it gives the layer, the file and what the test checks. The numbers were measured on 19 November 2026.
+This page lists every automated test in the repository. For each test it gives the layer, the file and what the test checks. The numbers were measured on 2 December 2026.
 
 ## At a glance
 
 | Suite | Tool | Files | Tests | Result |
 |---|---|---|---|---|
-| Server | Jest and Supertest, against a real PostgreSQL | 9 | 113 | all 113 passed |
-| Client | Vitest and Testing Library | 14 | 80 | all 80 passed |
+| Server | Jest and Supertest, against a real PostgreSQL | 10 | 124 | all 124 passed |
+| Client | Vitest and Testing Library | 15 | 106 | all 106 passed |
 | Browser | Playwright, in Chromium | 5 | 13 | all 13 passed |
 | Worker | Vitest | 3 | 97 | all 97 passed |
 
-That is 303 tests in 31 files. No test in the set is skipped. These numbers count only the key set in the repository. Running the same commands on the author's computer also runs the further tests, so it reports more.
+That is 340 tests in 33 files. No test in the set is skipped. These numbers count only the key set in the repository. Running the same commands on the author's computer also runs the further tests, so it reports more.
 
 The booking features were also walked through once with a real server, a real database and a real browser, with no stubbed replies, on a throwaway database. That walk found and fixed a defect in the lawyer's hours card.
 
@@ -115,12 +115,49 @@ cd signaling && npm test     # no network needed
 | Layer | File | What it checks |
 |---|---|---|
 | Browser | `e2e/journey-directory-and-matters.spec.js` | A visitor answers two questions and is told which office a deposit problem goes to first. |
+| Server | `integration/seed-routes.test.js` | The residence permit route has the live first office and a deadline of 15 days from the day of arrival. |
+| Server | `integration/seed-routes.test.js` | The seed does not overwrite a route an admin has already changed. |
+| Server | `integration/seed-routes.test.js` | The vehicle inspection entry is a draft with no invented languages, hours or fee and says what is not confirmed. |
+| Server | `integration/seed-routes.test.js` | The seed keeps an existing entry as the admin left it, published and with its own address. |
+| Server | `integration/seed-routes.test.js` | The Cars and driving route is a draft in the vehicles area, sends people to the inspection office and has no deadline. |
+| Server | `integration/seed-routes.test.js` | The Cars and driving route is not listed while it is a draft and is listed under vehicles once it and its office are published. |
+| Server | `integration/seed-routes.test.js` | The seed publishes no directory entry, route, guide or dispute step. |
+| Server | `integration/seed-routes.test.js` | The seed queues the dispute ladder as four drafts. |
+| Server | `integration/seed-routes.test.js` | Running the seed twice adds no rows the second time. |
+| Server | `integration/seed-routes.test.js` | Conduct and residence matters go to the ALU offices first, as drafts. |
+| Server | `integration/seed-routes.test.js` | The residence permit route points ALU students to ALU Immigration Support before Irembo. |
 
 ### 3. Guides: published guides are readable and drafts are hidden
 
 | Layer | File | What it checks |
 |---|---|---|
 | Browser | `e2e/journey-guides.spec.js` | A visitor finds a published guide, reads it and sees that it is information and not advice. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the five parts and the source law. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the how-to part when the guide has one and nothing extra when it has none. |
+| Client | `pages/GuideDetail.test.jsx` | Never makes a link from an address that is not https. |
+| Client | `pages/GuideDetail.test.jsx` | Lists the five parts as links that jump to them. |
+| Client | `pages/GuideDetail.test.jsx` | Ends on a breadcrumb that names the guide. |
+| Client | `pages/GuideDetail.test.jsx` | Offers the next steps: a legal expert, the routes and the directory. |
+| Client | `pages/GuideDetail.test.jsx` | Shows a visitor how to start saving and shows an expert nothing. |
+| Client | `pages/GuideDetail.test.jsx` | Has no demonstration labels. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the summary under the meta line when the guide has one. |
+| Client | `pages/GuideDetail.test.jsx` | Shows no summary line when the guide has none. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the disclaimer. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the crisis numbers on a harassment guide and not on others. |
+| Client | `pages/GuideDetail.test.jsx` | Explains a guide that is not on the site and keeps the way to the library. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the withdrawal reason for a withdrawn guide instead of the re-checked explanation. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the server message for any other error. |
+| Client | `pages/GuideDetail.test.jsx` | Offers a student the save button and saves. |
+| Client | `pages/GuideDetail.test.jsx` | Starts as saved when the guide is already in the saved list. |
+| Client | `pages/GuideDetail.test.jsx` | Removes a save. |
+| Client | `pages/GuideDetail.test.jsx` | Treats "you had not saved it" on remove as done. |
+| Client | `pages/GuideDetail.test.jsx` | Says a guide that is not on the site may be being checked again or the address may be wrong. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the server message when saving is refused. |
+| Client | `pages/GuideDetail.test.jsx` | Keeps the guide and starts at "Save" when the saved list cannot be read. |
+| Client | `pages/GuideDetail.test.jsx` | Gives a visitor no save button and never asks for the saved list. |
+| Client | `pages/GuideDetail.test.jsx` | Gives an expert no save button and never asks for the saved list. |
+| Client | `pages/GuideDetail.test.jsx` | Shows the contents as a card with the links one under another. |
+| Client | `pages/GuideDetail.test.jsx` | Shows "Sign in to save guide" as an outlined button with its reason beneath. |
 
 ### 4. Matters, deadlines and reminders
 
@@ -426,7 +463,7 @@ This is a measurement, not one of the tests above and `npm test` does not run it
 
 - The situations are in `docs1/routing-test-set.json`. There are 12, taken from the needs survey. Nine are covered by a published route and three are not covered by any route.
 - `npm run evaluate:routing`, run from `server/`, puts each situation through the same search a reader uses. It takes the first body the platform names and compares it with the body recorded for that situation in advance. It reads the database and writes nothing.
-- Measured on 19 November 2026 against the demo database:
+- Measured on 2 December 2026 against a fresh database, seeded and then published from the admin pages (11 routes, including the two ALU routes):
 
 ```
 Routing evaluation: Routing accuracy test set (proposal section 3.2.2, Table 8, FR-13)
@@ -456,13 +493,14 @@ Situations no route covers: what the platform named
   # 8 "I was treated unfairly because of my nationality, gender or disability"
         platform: Isange One Stop Centre
  #10 "I had a problem with the police and did not know my rights"
-        platform: Rwanda Investigation Bureau (RIB)
+        platform: ALU Residential Life
  #11 "I had a family or inheritance matter I needed legal help with"
         platform: Access to Justice Bureau (MAJ) of your district
 ```
 
 - Of the nine covered situations, 9 of 9 (100%, n = 9) were sent to the right first body. That is a small sample.
-- Limits: the needs survey has 5 respondents. The proposal asks for thirty situations and this set has 12. Eleven of the 12 are the survey's own option wording. One is a respondent's free-text answer. No legal expert was available. The expected first bodies were recorded by the researcher from the legal basis each published route cites and no lawyer has checked them. The route keywords were written by the same researcher.
+- Situation 10 is not covered by any route. Before the two ALU routes were added the platform named the Rwanda Investigation Bureau for it. It now names ALU Residential Life, a poor suggestion for a problem with the police, because the search matches the word "problem" in that route's title. It does not change the accuracy figure, which counts covered situations only.
+- Limits: the needs survey has 30 ALU student respondents. The proposal asks for thirty situations and this set has 12. Eleven of the 12 are the survey's own option wording. One is a respondent's free-text answer. The expected first bodies were recorded by the researcher from the legal basis each published route cites. A legal professional, Maître Hirwa Irakoze Ursule, then completed the routing test: for every covered situation her answer for the first body matched the platform. The two ALU routes added after the defence were not part of her review. The route keywords were written by the researcher.
 - A check that uses plain paraphrases written by a developer is a different measurement. It is not reported here.
 
 ## What these tests do not cover

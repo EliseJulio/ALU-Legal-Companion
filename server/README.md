@@ -9,10 +9,12 @@ The REST API for the platform. It serves the directory of lawyers, consultants a
 
 ## Hosting
 
-The API and its database run on Render in Oregon, United States. The data is therefore stored outside Rwanda.
+The API runs on Render and its database on Neon, both in Oregon, United States (Neon's region is AWS US West 2). The data is therefore stored outside Rwanda.
 
 - The blueprint in `../render.yaml` asks for the free plan. A web service on it sleeps when nobody has used it for a while and the first request can take up to a minute. The scheduled workflow in `../.github/workflows/jobs.yml` calls the job route every ten minutes, which wakes a sleeping service.
-- A database on the free plan expires about 30 days after it is made. The technical report puts the expiry of the live database at around 28 November 2026. Upgrade the database or export a backup before then.
+- The database is a Neon project on the free plan. It does not expire. It allows 1 GB of storage and 100 compute hours a month, and it pauses after 5 minutes without use and wakes on the next query. When the compute hours run out it stops until the next month and no data is deleted.
+- Set `DATABASE_URL` to Neon's direct connection string (the host without `-pooler`) with `sslmode=require`. The reminder job takes a session advisory lock so that two runs never overlap, and a pooled connection does not keep a session lock.
+- The live database moved from Render Postgres to Neon in December 2026, when the free Render database expired.
 
 ## The live API
 
