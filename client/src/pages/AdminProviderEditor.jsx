@@ -125,7 +125,7 @@ function ProviderForm({ provider, onRefresh }) {
           <WizField
             id="p-account"
             label="Expert account number"
-            hint="The account that receives bookings and shared matters for this entry. Without it that expert’s inbox stays empty."
+            hint={<>The account that receives bookings and shared matters for this entry. Without it that expert’s inbox stays empty. Find it next to their name on the <Link to="/admin/users" className="underline">People page</Link>.</>}
             className="mt-4"
             type="number"
             min="1"
