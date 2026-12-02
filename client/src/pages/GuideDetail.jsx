@@ -60,7 +60,7 @@ export default function GuideDetail() {
           <p className="mt-1 text-sm text-muted-foreground">It will be back once an admin has checked and published it again.</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Whenever a guide is edited it leaves the site until an admin has checked the change.
-            That is on purpose. It stops anyone reading law that nobody has verified. Nothing has
+            That is on purpose. It stops anyone reading a change that nobody has checked against its source. Nothing has
             been deleted and a saved guide is still saved.
           </p>
           <Link to="/guides" className={`${BUTTON_PRIMARY} mt-4`}>Browse all guides</Link>

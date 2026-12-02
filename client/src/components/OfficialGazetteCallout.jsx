@@ -27,6 +27,9 @@ export default function OfficialGazetteCallout({ sourceLaw, sourceUrl }) {
         <p className="mt-1 text-muted-foreground">
           {note}
         </p>
+        <p className="mt-1 text-muted-foreground">
+          Checked against this source by the site administrator. Not yet reviewed by a lawyer.
+        </p>
         {lawLink && (
           <a
             href={lawLink}
